@@ -1,3 +1,9 @@
+
+
+https://github.com/user-attachments/assets/8786163b-4d51-4412-99bc-654e33504ba3
+
+
+
 # PX4 SITL + Gazebo Harmonic + ROS 2 Humble İHA Offboard Kontrolü
 
 Ubuntu 22.04 üzerinde **Gazebo Harmonic**, **PX4 Autopilot (SITL)**, **Micro XRCE-DDS Agent** ve **ROS 2 Humble (Python)** kullanarak otonom İHA simülasyonu kurma, haberleşme köprüsü oluşturma ve durum makinesi (state machine) tabanlı görev yürütme rehberi.
