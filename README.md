@@ -1,14 +1,10 @@
+<div align="center">
 
+<b>🇹🇷 Türkçe</b> | <a href="./README.en.md">🇬🇧 English</a>
 
-
+</div>
 
 https://github.com/user-attachments/assets/f25f4cb8-5507-4805-b1dd-489fd50183f2
-
-
-
-
-
-
 
 # PX4 SITL + Gazebo Harmonic + ROS 2 Humble İHA Offboard Kontrolü
 
@@ -52,8 +48,8 @@ Gazebo, PX4 ve Python kontrol kodu ayrı süreçler olarak çalışır ve ağ so
 ### 1. ROS 2 Humble
 ```bash
 sudo apt update && sudo apt install -y locales curl gnupg lsb-release
-sudo curl -sSL [https://raw.githubusercontent.com/ros/rosdistro/master/ros.key](https://raw.githubusercontent.com/ros/rosdistro/master/ros.key) -o /usr/share/keyrings/ros-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] [http://packages.ros.org/ros2/ubuntu](http://packages.ros.org/ros2/ubuntu) $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 sudo apt update && sudo apt install -y ros-humble-desktop python3-colcon-common-extensions
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 source ~/.bashrc
@@ -62,7 +58,7 @@ source ~/.bashrc
 ### 2. PX4-Autopilot ve Gazebo Bağımlılıkları
 ```bash
 cd ~
-git clone [https://github.com/PX4/PX4-Autopilot.git](https://github.com/PX4/PX4-Autopilot.git) --recursive
+git clone https://github.com/PX4/PX4-Autopilot.git --recursive
 bash ~/PX4-Autopilot/Tools/setup/ubuntu.sh
 ```
 > Kurulum tamamlandıktan sonra bilgisayarı yeniden başlatın ve `gz sim --version` ile Gazebo'nun kurulduğunu doğrulayın.
@@ -70,7 +66,7 @@ bash ~/PX4-Autopilot/Tools/setup/ubuntu.sh
 ### 3. Micro XRCE-DDS Agent
 ```bash
 cd ~
-git clone [https://github.com/eProsima/Micro-XRCE-DDS-Agent.git](https://github.com/eProsima/Micro-XRCE-DDS-Agent.git)
+git clone https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
 cd Micro-XRCE-DDS-Agent
 mkdir build && cd build
 cmake ..
@@ -82,7 +78,7 @@ sudo ldconfig /usr/local/lib/
 ### 4. `px4_msgs` Paketinin Derlenmesi
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone [https://github.com/PX4/px4_msgs.git](https://github.com/PX4/px4_msgs.git)
+git clone https://github.com/PX4/px4_msgs.git
 cd ~/ros2_ws
 colcon build --packages-select px4_msgs
 echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
@@ -146,12 +142,6 @@ Kod, zamanlayıcı yerine `/fmu/out/vehicle_local_position_v1` konum geri bildir
 * **Hedef Toleransı:** Mevcut konum ile hedef arasındaki Öklid mesafesi `0.6 m` altına indiğinde sonraki aşamaya geçilir.
 
 ---
-
-
-
-
-
-
 
 ## Sık Karşılaşılan Hatalar ve Çözümleri
 
